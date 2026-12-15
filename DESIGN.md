@@ -3,7 +3,7 @@
 This file holds only the **fixed brand tokens** and the **required skill
 workflow**. Layout, hierarchy, components and motion decisions come from the
 skills below, not from rules written here. Visual reference:
-`jarvis_web_app_v3.html` (in the JARVIS docs folder). AURA web and AURA mobile
+`aura_web_app_v3.html` (in the AURA docs folder). AURA web and AURA mobile
 share these tokens so they feel like one product.
 
 ## Skill workflow (required for any UI work)

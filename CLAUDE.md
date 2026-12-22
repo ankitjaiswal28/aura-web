@@ -40,6 +40,7 @@ code.
 ## Docs map
 | File | Purpose |
 |---|---|
+| `PRD.md` | What this repo must do, scope, non-goals, acceptance criteria and open questions (read before starting a feature) |
 | `ARCHITECTURE.md` | Folder structure, data flow, screen ↔ endpoint map |
 | `DESIGN.md` | Theme tokens, components, motion rules — read before any UI work |
 | `SPRINT_STATUS.md` | Current sprint + open checklist items (source of truth) |

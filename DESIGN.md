@@ -66,9 +66,17 @@ are in the wiring section below. Type scale, spacing and radius are decided by
 
 body { background: var(--color-bg); color: var(--color-ink); }
 ```
-Use `bg-bg`, `text-ink`, `text-dim`, `border-edge`, etc. `app/globals.css` is
-still the create-next-app default (white background); replacing it is part of
-the first UI task.
+Use `bg-bg`, `text-ink`, `text-dim`, `border-edge`, etc. This block is wired in
+`app/globals.css`, along with `color-scheme: dark`. `themeColor` in
+`app/layout.js` repeats the `bg` value because a meta tag cannot read a CSS
+variable.
+
+## Type scale
+| Utility | Value | Use |
+|---|---|---|
+| `text-display` | `clamp(2.5rem, 1.5rem + 5vw, 3.5rem)` | Large display headings (gradient allowed) |
+
+Other text uses the Tailwind defaults.
 
 ## Definition of done for a UI change
 - `npm run lint` and `npm run build` pass.

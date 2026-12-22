@@ -49,8 +49,8 @@ Active in R0, R3, R4, R5, R8 and R9 only (see the sprint map in `SPRINT_STATUS.m
 ## 8. Acceptance — Sprint 1 (R0 Foundation)
 - [x] Next.js shell exists (JavaScript).
 - [x] Home page health check wired to the backend.
-- [ ] `localhost:3000` shows "Backend connected ✓" from the new `aura-web` folder (not yet re-verified after the move).
-- [ ] Known review findings fixed: dark `color-scheme` and `theme-color`, `aria-live` on status, Retry button, `100dvh`, fluid heading size, fetch timeout, tokens instead of hard-coded hex, defined font variables.
+- [x] `localhost:3000` shows "Backend connected ✓" from the new `aura-web` folder (re-verified 2026-12-22).
+- [x] Known review findings fixed: dark `color-scheme` and `theme-color`, `aria-live` on status, Retry button, `100dvh`, fluid heading size, fetch timeout, tokens instead of hard-coded hex, defined font variables.
 
 ## 9. Open questions
 1. Is a sign-in needed on the web at all, or is it local-network only?

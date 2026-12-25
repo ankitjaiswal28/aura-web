@@ -1,3 +1,29 @@
+### Version: 0.2.0
+**Release Date: [25/12/2026]**
+
+**New Feature - Opening and Home Screen:**
+
+**A) Option to See AURA Start Up:**
+
+1. The dashboard opens with a full-screen animation with sound.
+2. The scene stays as the home screen, with a greeting, the date, the time and a small online or offline icon.
+3. The animation stays still when "reduce motion" is turned on.
+
+
+**Enhancement - Security:**
+
+1. **Updated Web Framework:**
+   a) Next.js was updated to 16.4.5 to fix known security problems.
+
+
+**Known Limitations:**
+
+1. Voice and chat are available in the mobile app only.
+2. A browser may block the sound until you click or press a key.
+3. That first click can play the opening again.
+
+We believe this release gives AURA the same look on the web as on the phone.
+
 ### Version: 0.1.0
 **Release Date: [24/12/2026]**
 

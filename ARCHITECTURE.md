@@ -17,26 +17,29 @@ The web app is a thin, read/manage-oriented dashboard on top of the AURA backend
 ## Why Next.js, and why it's a "client" not a "brain"
 All reasoning (Claude calls, intent classification, MoM generation, financial aggregation) happens in the backend. The web app only ever: (1) calls a backend REST endpoint, (2) renders the result, (3) sends user actions (confirmations, form submissions) back to the backend. This keeps business logic in exactly one place, so mobile and web never drift out of sync with each other.
 
-## Folder Structure
+## What exists today
+
 ```
 aura-web/
 ├── app/
-│   ├── page.js              # Overview / dashboard home
-│   ├── layout.js             # Root layout, theme
-│   ├── inbox/                # Unified inbox view
-│   ├── recordings/           # MoM list + detail
-│   ├── calendar/             # Calendar & reminders
-│   ├── tasks/                # Task management
-│   ├── financial/            # Multi-account overview, EPFO, bills
-│   ├── documents/            # Document vault (S3-backed)
-│   └── settings/             # Notification toggles, voice, connected accounts
+│   ├── page.js            # the only page: home with greeting, clock, status
+│   ├── layout.js          # root layout
+│   └── globals.css        # theme tokens (Tailwind)
+├── components/
+│   └── AuraBoot.js        # full-screen opening, then the home background (canvas)
 ├── lib/
-│   └── api.js                 # Central fetch wrapper — every backend call goes through here
-├── components/                # Shared UI (gauge cards, list rows, toggles, tables)
-└── .env.local                 # NEXT_PUBLIC_API_URL points at the backend
+│   ├── api.js             # every backend call goes through here
+│   ├── boot.js            # opening timeline, status wording, start-up sound
+│   ├── drawBoot.js        # draws one frame of the scene
+│   └── home.js            # greeting, date and clock wording
+└── scripts/               # dev and prod start scripts
 ```
 
-## Data Flow
+The only backend call is `GET /health` (online / offline, with Retry). Set
+`NEXT_PUBLIC_API_URL` in `.env.local` to change the backend address. Tests run
+with `npm test`. The opening and home screen honour reduced motion.
+
+## Data Flow (planned screens)
 1. Page loads → calls the relevant backend endpoint (e.g., `GET /tasks`, `GET /financial/overview`)
 2. Backend returns already-processed data (Claude reasoning, if any, already happened server-side)
 3. Page renders it — no client-side AI calls, no API keys ever present in browser code
@@ -47,7 +50,7 @@ aura-web/
 - No always-on voice capture (web can support push-to-talk chat, but not the continuous-listening service)
 - No native device control (calls, TV, deep links) — those are mobile-only capabilities
 
-## Screens (maps 1:1 to backend endpoints)
+## Planned screens (none built yet)
 | Screen | Backend dependency |
 |---|---|
 | Overview | Aggregated summary endpoint (mail/messages/tasks/EMI counts) |
@@ -60,7 +63,7 @@ aura-web/
 | Settings | Notification toggles, voice config, connected-account management |
 
 ## Theming
-Design tokens (near-black HUD background, violet-to-blue gradient accent, glassmorphic panels) are shared conceptually with the mobile app so both surfaces feel like one product, even though they're separate codebases.
+Design tokens (near-black `#121212` background with blue, yellow, green and red accents, see `DESIGN.md`) are shared with the mobile app so both surfaces feel like one product, even though they're separate codebases.
 
 ## Tech Stack
 Next.js (App Router) · React · Tailwind CSS · plain `fetch` against the FastAPI backend (no separate state-management library needed at this scale)

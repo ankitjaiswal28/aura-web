@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-import { BUILD_SECONDS, playPlan, statusLabel } from "@/lib/boot";
+import { HOME_SECONDS, playPlan, statusLabel } from "@/lib/boot";
 import { drawBoot } from "@/lib/drawBoot";
 
 const COLORS = ["bg", "ink", "dim", "sky", "blue", "red", "yellow", "good"];
@@ -10,19 +10,23 @@ const VOLUME = 0.7;
 // Events the browser accepts as the go-ahead for sound.
 const GESTURES = ["pointerup", "keydown"];
 
-// The full-screen opening: a wire powers the core and AURA builds itself.
+// The full-screen opening: a wire powers the core and AURA builds itself. The
+// scene then stays, still moving, as the background of the home screen, and
+// `onHome` says when to put the home content over it. The upright lines break
+// around any sibling marked `data-clear`.
 // It plays on every page load. If the browser blocks sound, the first click,
 // tap or key press restarts it with the music.
-export default function AuraBoot({ status }) {
+export default function AuraBoot({ status, onHome }) {
   const canvasRef = useRef(null);
   const timeRef = useRef(0);
   const labelRef = useRef(statusLabel(status));
   const redrawRef = useRef(() => {});
 
+  // After every render, so the still frame follows the text laid over it.
   useEffect(() => {
     labelRef.current = statusLabel(status);
     redrawRef.current();
-  }, [status]);
+  });
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -44,14 +48,18 @@ export default function AuraBoot({ status }) {
         canvas.height = height;
       }
       g.setTransform(ratio, 0, 0, ratio, 0, 0);
-      // With reduced motion, show the finished scene without movement.
-      const t = still.matches ? BUILD_SECONDS : timeRef.current;
+      // With reduced motion, show the home scene without movement.
+      const t = still.matches ? HOME_SECONDS : timeRef.current;
       drawBoot(g, t, {
         colors,
         font,
         label: labelRef.current,
         width: clientWidth,
         height: clientHeight,
+        holes: [...canvas.parentElement.querySelectorAll("[data-clear]")].flatMap((element) => {
+          const box = element.getBoundingClientRect();
+          return box.height ? [[box.top - 8, box.bottom + 8]] : [];
+        }),
       });
     }
     redrawRef.current = redraw;
@@ -65,6 +73,7 @@ export default function AuraBoot({ status }) {
       timeRef.current += (now - (last ?? now)) / 1000;
       last = now;
       if (!still.matches) redraw();
+      onHome(still.matches || timeRef.current >= HOME_SECONDS);
       frame = requestAnimationFrame(tick);
     }
     frame = requestAnimationFrame(tick);
@@ -74,7 +83,7 @@ export default function AuraBoot({ status }) {
       window.removeEventListener("resize", redraw);
       still.removeEventListener("change", redraw);
     };
-  }, []);
+  }, [onHome]);
 
   useEffect(() => {
     if (!window.AudioContext) return;

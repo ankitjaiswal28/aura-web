@@ -86,7 +86,8 @@ Other text uses the Tailwind defaults.
 ## Components
 | Component | Use |
 |---|---|
-| `components/AuraBoot.js` | Full-screen canvas opening on the home screen: power lines, core, neural model, side panels (decoration, not data). Takes the backend `status`. Plays on page load with no controls; if the browser blocks sound, the first click or key restarts it with sound. Still frame with reduced motion. |
+| Home overlay (`app/page.js`) | Greeting and short date over a large monospace clock, top centre, no panel; status icon top right (green dot in a green ring online, struck-through ring otherwise, named "AURA online/offline"). |
+| `components/AuraBoot.js` | Full-screen canvas opening on the home screen: power lines, core, neural model (no panels or graphs; the compass and the status line fade out after the opening, leaving the scene behind the home screen, where upright lines, a breathing yellow core, ripples and sparks are added and break around anything marked `data-clear`, with small blinking yellow and blue dots all over). Takes the backend `status`. Plays on page load with no controls; if the browser blocks sound, the first click or key restarts it with sound. Still frame with reduced motion. |
 
 ## Definition of done for a UI change
 - `npm run lint` and `npm run build` pass.

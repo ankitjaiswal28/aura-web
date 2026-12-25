@@ -8,7 +8,7 @@ export const metadata = {
 // Keep themeColor in step with --color-bg; a meta tag cannot read a CSS variable.
 export const viewport = {
   colorScheme: "dark",
-  themeColor: "#0B0F1E",
+  themeColor: "#121212",
 };
 
 export default function RootLayout({ children }) {
